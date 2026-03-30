@@ -1,0 +1,29 @@
+--Questão 1
+CREATE TABLE pessoa (
+ID INT PRIMARY KEY,
+NOME VARCHAR(50),
+SOBRENOME VARCHAR(50),
+IDADE INT CHECK(IDADE >= 0)
+);
+
+--Questão 2
+ALTER TABLE pessoa
+ADD UNIQUE (ID, NOME, SOBRENOME);
+
+--Questão 3
+ALTER TABLE pessoa
+ALTER COLUMN IDADE INT NOT NULL;
+
+--Questão 4
+CREATE TABLE endereco (
+    ID INT PRIMARY KEY,
+    rua VARCHAR(255)
+);
+
+ALTER TABLE pessoa
+ADD enderecoID INT;
+
+ALTER TABLE pessoa
+ADD CONSTRAINT fkEnderecoPessoa
+FOREIGN KEY(enderecoID)
+REFERENCES endereco(ID);
